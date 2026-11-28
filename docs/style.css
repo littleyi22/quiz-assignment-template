@@ -63,3 +63,12 @@ footer { padding-block: 1.25rem; background: #e9f1ef; border-top: 1px solid var(
   .hero figure { max-width: 25rem; }
   .wrap { width: calc(100% - 1.5rem); }
 }
+
+.review-figure { margin: 1.5rem 0 0; }
+.review-figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: .7rem; }
+.review-figure figcaption { margin-top: .5rem; font-size: .88rem; }
+
+#ai-features .flow article { border: 3px solid var(--ai-card-border); }
+#ai-features .ai-card--explanation { --ai-card-border: #0074a6; }
+#ai-features .ai-card--practice { --ai-card-border: #7443b5; }
+#ai-features .ai-card--progress { --ai-card-border: #168253; }

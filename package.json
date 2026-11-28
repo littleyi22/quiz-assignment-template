@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "wrangler dev --local --port 8787",
-    "db:init": "wrangler d1 execute quiz-assignment --local --file schema.sql",
+    "db:init": "wrangler d1 migrations apply quiz-assignment --local",
     "quiz:import": "node scripts/agent-create-quiz.mjs",
     "deploy": "wrangler deploy"
   },

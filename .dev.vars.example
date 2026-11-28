@@ -1,2 +1,7 @@
 TEACHER_PASSWORD=replace-with-a-local-password
 AGENT_API_KEY=replace-with-a-local-import-key
+
+# 選配：先填自己的 Gemini 金鑰，再把 ENABLE_GEMINI 設為 true。
+ENABLE_GEMINI=false
+# GEMINI_API_KEY=
+# GEMINI_MODEL=gemini-2.5-flash

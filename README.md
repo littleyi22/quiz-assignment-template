@@ -38,9 +38,15 @@ npm run quiz:import -- examples/quiz.json --no-assign
 
 ## 換自己的題庫
 
-從 `examples/quiz.json` 開始。每一份檔案包含試卷名稱 `title` 與 1～100 題的 `questions`。每題填 `question`、四個 `options`、正解 `answer`（A～D），建議補上 `explanation`。可選填 `part`（題組標題）和 `tag`（主題標籤）。請用自行編寫或有權使用的題目。
+從 `examples/quiz.json` 開始。每一份檔案包含試卷名稱 `title` 與 1～100 題的 `questions`。每題填 `question`、四個 `options`、正解 `answer`（A～D），建議補上 `explanation`。題幹、選項與解析可用 `**重點**` 顯示粗體。可選填 `part`（題組標題）和 `tag`（主題標籤）。請用自行編寫或有權使用的題目。
+
+每題可加 `remedial`，欄位包括 `question`、四個 `options`、`answer`，以及選填的 `explanation`、`tag`。範例 JSON 的第 1 題示範此欄位。學生答錯或未答時，可在交卷後做這題練習，練習結果不列入成績。
 
 執行 `--check` 只檢查檔案。執行 `--no-assign` 只建卷。省略這兩項會同時派卷。API 未指定截止時間時預設自開放起 24 小時，教師後台的時間欄則依瀏覽器時區設定。
+
+## 成績與檢討
+
+在「成績與檢討」可看分數分布、依班級篩選、投影檢討或匯出 CSV。若題目有瑕疵，在試卷檢討按「這題送分」，系統會計入已交卷與之後交卷的成績。再次按「已送分」可取消，系統依原答案恢復計分。
 
 ## 部署在自己的 Cloudflare 帳號
 
@@ -52,13 +58,25 @@ npx wrangler d1 create quiz-assignment
 把回傳的資料庫 ID 填入 `wrangler.toml` 的 `database_id`。可自訂 Worker 的 `name`。如果更改資料庫名稱，同步調整設定和命令中的 `quiz-assignment`。
 
 ```sh
-npx wrangler d1 execute quiz-assignment --remote --file schema.sql
+npx wrangler d1 migrations apply quiz-assignment --remote
 npm run deploy
 npx wrangler secret put TEACHER_PASSWORD
 npx wrangler secret put AGENT_API_KEY
 ```
 
 部署後把終端機環境變數 `QUIZ_BASE_URL` 設為 Wrangler 回傳的 HTTPS 站點根網址，並設定與正式 Secret 相同的 `QUIZ_AGENT_KEY`。重新匯入題庫，在該站的 `/quiz/teacher/` 派卷。用手機掃 QR Code，按正式流程交一份測試卷，再到後台確認紀錄。
+
+## 升級既有站點
+
+用原來的 D1 資料庫 ID。先備份正式資料，再以 `npm run db:init` 更新本機資料庫並測試。上線前執行 `npx wrangler d1 migrations apply quiz-assignment --remote`，再部署新版 Worker。舊版以 `schema.sql` 建立的資料表和既有作答會保留，遷移會加入送分欄位及練習表。
+
+## 選配 Gemini
+
+派卷、計分以及教師自備的錯題練習可直接使用。需要 AI 解題、類似題與進度追蹤時，由管理者自行啟用。
+
+- 本機在 `.dev.vars` 設 `ENABLE_GEMINI=true` 與自己的 `GEMINI_API_KEY`。正式站把 `wrangler.toml` 的 `[vars] ENABLE_GEMINI` 設為 `"true"` 後部署，再以 `npx wrangler secret put GEMINI_API_KEY` 設定正式金鑰。金鑰只由 Worker 讀取。
+- 生成請求會傳送試題、選項、正解、參考解析，以及相關作答選項。學生追問時亦會傳送追問文字與近期對話。系統不會在請求中加入班級、座號、作答代號、成績或憑證。請提醒學生別把個人資料輸入追問框。
+- 教師可在派卷時勾選錯題類似題必做，並在成績頁追蹤嘗試紀錄。完成代表已作答一次，答對狀態另行記錄。管理者可在自己的 Gemini 帳號查看用量與配額。
 
 ## 程式怎麼組成
 
@@ -67,7 +85,7 @@ npx wrangler secret put AGENT_API_KEY
 | `public/quiz/index.html` | 學生作答、即時或交卷後核對、題目標記 |
 | `public/quiz/teacher/index.html` | 教師登入、派卷、QR Code、成績報告與投影檢討 |
 | `src/index.js` | Cloudflare Worker 路由、登入驗證、題庫匯入、派卷與伺服器計分 |
-| `schema.sql` | D1 的試卷、題目、派卷、作答與答案資料表 |
+| `migrations/` | D1 的初始資料表與後續版本升級 |
 | `scripts/agent-create-quiz.mjs` | JSON 題庫檢查與匯入 |
 | `docs/` | GitHub Pages 教學頁 |
 

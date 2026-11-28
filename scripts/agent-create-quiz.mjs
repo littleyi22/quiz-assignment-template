@@ -27,6 +27,7 @@ if (!qs.length || qs.length > 100) errs.push('questions 需為 1～100 題');
 const ans = [];
 qs.forEach((q, i) => {
   const n = i + 1;
+  if (!q || typeof q !== 'object') { errs.push(`第 ${n} 題格式錯誤`); return; }
   if (!String(q.question ?? q.title ?? '').trim()) errs.push(`第 ${n} 題缺少 question`);
   if (!Array.isArray(q.options) || q.options.length !== 4 || q.options.some(o => !String(o ?? '').trim())) errs.push(`第 ${n} 題 options 必須剛好 4 個非空白選項`);
   const a = String(q.answer ?? '').trim().toUpperCase();
@@ -37,6 +38,14 @@ qs.forEach((q, i) => {
     if (q.options.some(o => /^\s*[\(（]?[A-Da-d][\)）\.．、]/.test(String(o)))) warns.push(`第 ${n} 題選項開頭有 A./(A) 等編號，系統會自動加，請拿掉`);
     const lens = q.options.map(o => String(o).replace(/<[^>]+>/g, '').length);
     if (Math.max(...lens) - Math.min(...lens) > Math.max(4, Math.min(...lens) * 0.5)) warns.push(`第 ${n} 題選項長度差距大（${lens.join('/')}），可能洩漏答案`);
+  }
+  if (q.remedial != null) {
+    const r = q.remedial;
+    const validAnswer = typeof r.answer === 'number' ? [0, 1, 2, 3].includes(r.answer) : /^[A-D1-4]$/i.test(String(r.answer ?? '').trim());
+    if (!String(r.question ?? '').trim() || !Array.isArray(r.options) ||
+        r.options.length !== 4 || r.options.some(o => !String(o ?? '').trim()) || !validAnswer) {
+      errs.push(`第 ${n} 題的 remedial 必須有題幹、四個非空白選項與正解`);
+    }
   }
   if (!q.explanation) warns.push(`第 ${n} 題沒有 explanation（解析）`);
 });

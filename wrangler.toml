@@ -4,6 +4,9 @@ compatibility_date = "2025-09-01"
 workers_dev = true
 preview_urls = false
 
+[vars]
+ENABLE_GEMINI = "false"
+
 [assets]
 directory = "public"
 binding = "ASSETS"

@@ -95,6 +95,102 @@
   .filters .btn.active { background: var(--btn-primary); color: #fff; border-color: var(--btn-primary); }
   .actions { text-align: center; margin-top: 26px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
 
+  /* 錯題模擬再練習 */
+  .remedial-banner {
+    margin-top: 16px; padding: 14px 16px; border-radius: 12px;
+    background: var(--gold-soft); border: 1.5px solid color-mix(in srgb, var(--gold) 55%, transparent);
+    display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center;
+  }
+  .remedial-banner p { font-size: .95rem; color: var(--text); font-weight: 600; }
+  .remedial-section { margin-top: 18px; }
+  .remedial-head {
+    border-left: 5px solid var(--accent-gold); display: flex; flex-wrap: wrap;
+    justify-content: space-between; align-items: center; gap: 10px;
+  }
+
+  /* AI 解題按鈕與對話面板 */
+  .ai-box { margin-top: 10px; }
+  .btn-ai {
+    display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 10px;
+    border: 1.5px solid color-mix(in srgb, var(--primary) 35%, transparent);
+    background: color-mix(in srgb, var(--primary) 8%, var(--card)); color: var(--primary);
+    font-size: .9rem; font-weight: 700; cursor: pointer; transition: .15s;
+  }
+  .btn-ai:hover { background: color-mix(in srgb, var(--primary) 15%, var(--card)); transform: translateY(-1px); }
+  .btn-ai:disabled { opacity: .65; cursor: wait; transform: none; }
+  .ai-panel {
+    margin-top: 10px; border-radius: 14px; padding: 14px 16px;
+    background: color-mix(in srgb, var(--primary) 5%, var(--card-2));
+    border: 1.5px solid color-mix(in srgb, var(--primary) 22%, transparent);
+  }
+  .ai-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; }
+  .ai-head-title { font-weight: 800; font-size: .95rem; color: var(--primary); display: flex; align-items: center; gap: 6px; }
+  .ai-toggle { background: none; border: none; color: var(--muted); font-size: .82rem; cursor: pointer; padding: 2px 6px; }
+  .ai-msgs { display: grid; gap: 10px; }
+  .ai-msg { font-size: .93rem; line-height: 1.65; color: var(--text); }
+  .ai-msg.user {
+    justify-self: end; max-width: 88%; padding: 8px 12px; border-radius: 12px 12px 2px 12px;
+    background: var(--primary); color: #fff; font-size: .88rem;
+  }
+  .ai-msg.model {
+    padding: 10px 12px; border-radius: 12px; background: var(--card);
+    border: 1px solid var(--line);
+  }
+  .ai-msg.model p { margin: 4px 0; }
+  .ai-msg.model ul { margin: 4px 0 4px 18px; }
+  .ai-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .ai-chip {
+    padding: 5px 10px; border-radius: 99px; font-size: .8rem; cursor: pointer;
+    border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent);
+    background: var(--card); color: var(--primary); transition: .15s;
+  }
+  .ai-chip:hover { background: color-mix(in srgb, var(--primary) 12%, var(--card)); }
+  .ai-chip:disabled { opacity: .5; cursor: wait; }
+  .ai-ask { display: flex; gap: 8px; margin-top: 10px; }
+  .ai-ask input {
+    flex: 1; min-width: 0; border: 1.5px solid var(--line); border-radius: 10px;
+    padding: 8px 12px; font-size: .88rem; background: var(--input-bg); color: var(--text);
+  }
+  .ai-ask input:focus { outline: none; border-color: var(--primary); }
+  .ai-ask button { border-radius: 10px; padding: 8px 14px; font-size: .86rem; white-space: nowrap; }
+  .ai-err { color: var(--wrong); font-size: .86rem; margin-top: 6px; }
+  .ai-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .btn-sim {
+    display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 10px;
+    border: 1.5px solid color-mix(in srgb, var(--gold) 55%, transparent);
+    background: var(--gold-soft); color: var(--accent);
+    font-size: .9rem; font-weight: 700; cursor: pointer; transition: .15s;
+  }
+  .btn-sim:hover { filter: brightness(.97); transform: translateY(-1px); }
+  .btn-sim:disabled { opacity: .65; cursor: wait; transform: none; }
+  .btn-sim.must { border-color: var(--wrong); background: color-mix(in srgb, var(--wrong) 10%, var(--card)); color: var(--wrong); }
+  .btn-sim.done { border-color: var(--correct); background: color-mix(in srgb, var(--correct) 10%, var(--card)); color: var(--correct); }
+  .sim-panel {
+    margin-top: 10px; border-radius: 14px; padding: 14px 16px;
+    background: var(--card-2); border: 1.5px solid color-mix(in srgb, var(--gold) 45%, transparent);
+  }
+  .sim-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; flex-wrap: wrap; }
+  .sim-title { font-weight: 800; font-size: .95rem; color: var(--accent); }
+  .sim-q { font-size: .98rem; line-height: 1.65; margin-bottom: 10px; }
+  .sim-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; gap: 8px; flex-wrap: wrap; }
+  .sim-banner {
+    margin-top: 14px; padding: 12px 16px; border-radius: 12px; font-size: .92rem; font-weight: 700;
+    background: color-mix(in srgb, var(--wrong) 8%, var(--card)); border: 1.5px solid color-mix(in srgb, var(--wrong) 40%, transparent);
+    color: var(--wrong);
+  }
+  .sim-banner.ok {
+    background: color-mix(in srgb, var(--correct) 10%, var(--card)); border-color: color-mix(in srgb, var(--correct) 45%, transparent);
+    color: var(--correct);
+  }
+  .remedial-head h3 { font-family: var(--serif); font-size: 1.15rem; color: var(--primary); }
+  .remedial-stat { font-size: .9rem; color: var(--muted); }
+  .remedial-stat b { color: var(--accent); }
+  .remedial-done {
+    text-align: center; padding: 18px; border-radius: 12px;
+    background: var(--correct-bg); border: 1.5px solid var(--correct);
+    color: var(--correct); font-weight: 700; margin-top: 14px;
+  }
+
   @media (max-width: 640px) {
     header.top { padding: 34px 16px 84px; }
     .entry { padding: 22px 16px 18px; }
@@ -167,7 +263,24 @@
         <button class="btn btn-sm" data-filter="flagged">標記題目 (<span id="rFlag">0</span>)</button>
         <button class="btn btn-sm" onclick="window.print()">🖨️ 列印詳解</button>
       </div>
+      <div class="remedial-banner hidden" id="remedialBanner">
+        <p id="remedialBannerText"></p>
+        <button type="button" class="btn btn-gold" id="btnStartRemedial">📝 針對錯題再練習一次</button>
+      </div>
+      <div class="sim-banner hidden" id="similarReqBanner"></div>
     </div>
+
+    <section class="remedial-section hidden" id="remedialSection">
+      <div class="card remedial-head">
+        <div>
+          <h3>🎯 錯題類似模擬試題再練習</h3>
+          <div class="remedial-stat">老師已為部分題目準備練習題，作答不影響正式成績。</div>
+        </div>
+        <div class="remedial-stat">練習進度：<b id="remProgress">0 / 0</b>｜答對 <b id="remCorrect">0</b> 題</div>
+      </div>
+      <div id="remedialQuestions"></div>
+      <div class="remedial-done hidden" id="remedialDone"></div>
+    </section>
 
     <div class="nav-grid">
       <div class="nav-legend" id="navLegend"></div>
@@ -189,6 +302,7 @@
   const L = ['A', 'B', 'C', 'D'];
   const $ = id => document.getElementById(id);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const rich = s => String(s ?? '').replace(/\*\*([^*\n]+?)\*\*/g, '<strong>$1</strong>');
   const store = {
     get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
@@ -204,6 +318,8 @@
   const flagged = new Set();
   let submitted = false;
   let finalResult = null;
+  let remedialList = [];
+  const remedialState = {}; // qid -> { choice, correct, answer, explanation }
 
   async function api(path, opts = {}) {
     const res = await fetch(API + path, {
@@ -345,6 +461,16 @@
     Object.keys(checked).forEach(k => delete checked[k]);
     flagged.clear();
     submitted = false; finalResult = null;
+    remedialList = [];
+    Object.keys(remedialState).forEach(k => delete remedialState[k]);
+    Object.keys(aiStore).forEach(k => delete aiStore[k]);
+    Object.keys(simStore).forEach(k => delete simStore[k]);
+    similarDoneSet = new Set(S.similarDoneQids || []);
+    $('remedialBanner').classList.add('hidden');
+    $('similarReqBanner').classList.add('hidden');
+    $('remedialSection').classList.add('hidden');
+    $('remedialDone').classList.add('hidden');
+    $('remedialQuestions').innerHTML = '';
     for (const [qid, v] of Object.entries(S.answers || {})) {
       answers[qid] = v.choice;
       if (S.mode === 'instant') checked[qid] = v;
@@ -398,13 +524,14 @@
           <div><span class="q-num">第 ${i + 1} 題</span><span class="q-tag">${esc(q.tag || '單選題')}</span></div>
           <button type="button" class="btn-flag" id="flag-${q.id}">🔖 標記此題</button>
         </div>
-        <div class="q-title">${q.title}</div>
+        <div class="q-title">${rich(q.title)}</div>
         <div>${q.options.map((o, k) => `
           <button type="button" class="opt" id="opt-${q.id}-${k}" data-q="${q.id}" data-k="${k}">
-            <span class="letter">${L[k]}</span><span>${o}</span>
+            <span class="letter">${L[k]}</span><span>${rich(o)}</span>
           </button>`).join('')}</div>
         <div id="fb-${q.id}"></div>
-        <div id="exp-${q.id}"></div>`;
+        <div id="exp-${q.id}"></div>
+        <div class="ai-box" id="ai-${q.id}"></div>`;
       box.appendChild(card);
       card.querySelector('.btn-flag').onclick = () => toggleFlag(q.id);
       card.querySelectorAll('.opt').forEach(b => b.onclick = () => choose(q.id, Number(b.dataset.k)));
@@ -429,17 +556,19 @@
     });
     const fb = $(`fb-${qid}`), exp = $(`exp-${qid}`);
     if (chk) {
-      const ok = c === chk.answer;
+      const ok = Boolean(chk.bonus) || c === chk.answer;
       nav.classList.add(ok ? 'is-correct' : 'is-wrong');
-      fb.innerHTML = c == null
+      fb.innerHTML = chk.bonus ? '<div class="feedback pass">這題已全員送分。</div>' : c == null
         ? `<div class="feedback fail">未作答。正確答案為 (${L[chk.answer]})</div>`
         : ok ? '<div class="feedback pass">🎉 答對了！</div>'
              : `<div class="feedback fail">❌ 答錯了！正確答案為 (${L[chk.answer]})</div>`;
-      exp.innerHTML = chk.explanation ? `<div class="exp"><div class="exp-title">💡 解析</div>${chk.explanation}</div>` : '';
+      exp.innerHTML = chk.explanation ? `<div class="exp"><div class="exp-title">💡 解析</div>${rich(chk.explanation)}</div>` : '';
       $(`q-${qid}`).dataset.status = ok ? 'correct' : 'wrong';
+      if (!chk.bonus) renderAiBox(qid, false, c, chk.answer);
     } else {
       if (c !== undefined && c !== null) nav.classList.add('answered');
       fb.innerHTML = ''; exp.innerHTML = '';
+      const ab = $(`ai-${qid}`); if (ab) ab.innerHTML = '';
     }
   }
 
@@ -531,7 +660,331 @@
     $('btnSubmit').classList.add('hidden');
     $('btnAgain').classList.remove('hidden');
     $('navLegend').textContent = '綠：答對｜紅：答錯或未答｜紫框：標記待查';
+
+    remedialList = r.results
+      .map((item, idx) => item.remedial ? { ...item.remedial, origNum: idx + 1 } : null)
+      .filter(Boolean);
+    if (remedialList.length) {
+      $('remedialBannerText').textContent = `有 ${remedialList.length} 道錯題附有老師準備的練習題。`;
+      $('btnStartRemedial').textContent = `📝 針對錯題再練習一次（${remedialList.length} 題）`;
+      $('remedialBanner').classList.remove('hidden');
+    } else {
+      $('remedialBanner').classList.add('hidden');
+    }
+    if (Array.isArray(r.similarDoneQids)) similarDoneSet = new Set(r.similarDoneQids);
+    updateSimilarReqBanner();
+
     $('resultCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  $('btnStartRemedial').onclick = () => {
+    if (!remedialList.length) return;
+    renderRemedial();
+    $('remedialSection').classList.remove('hidden');
+    $('remedialSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  function renderRemedial() {
+    const box = $('remedialQuestions');
+    box.innerHTML = '';
+    remedialList.forEach(rq => {
+      const card = document.createElement('article');
+      card.className = 'card q-card';
+      card.id = `rem-q-${rq.id}`;
+      card.innerHTML = `
+        <div class="q-head">
+          <div><span class="q-num">原第 ${rq.origNum} 題・類似模擬題</span><span class="q-tag">${esc(rq.tag || '錯題強化')}</span></div>
+        </div>
+        <div class="q-title">${rich(rq.title)}</div>
+        <div>${rq.options.map((o, k) => `
+          <button type="button" class="opt" id="rem-opt-${rq.id}-${k}" data-k="${k}">
+            <span class="letter">${L[k]}</span><span>${rich(o)}</span>
+          </button>`).join('')}</div>
+        <div id="rem-fb-${rq.id}"></div>
+        <div id="rem-exp-${rq.id}"></div>
+        <div class="ai-box" id="rem-ai-${rq.id}"></div>`;
+      box.appendChild(card);
+      card.querySelectorAll('.opt').forEach(b => b.onclick = () => chooseRemedial(rq.id, Number(b.dataset.k)));
+      paintRemedial(rq.id);
+    });
+    updateRemedialProgress();
+  }
+
+  function paintRemedial(qid) {
+    const st = remedialState[qid];
+    [0, 1, 2, 3].forEach(k => {
+      const el = $(`rem-opt-${qid}-${k}`);
+      if (!el) return;
+      el.className = 'opt';
+      el.disabled = !!st;
+      if (st) {
+        if (k === st.answer) el.classList.add('correct-answer');
+        else if (k === st.choice) el.classList.add('wrong-selected');
+      }
+    });
+    const fb = $(`rem-fb-${qid}`), exp = $(`rem-exp-${qid}`);
+    if (st) {
+      fb.innerHTML = st.correct
+        ? '<div class="feedback pass">🎉 觀念釐清！這題模擬試題答對了！</div>'
+        : `<div class="feedback fail">❌ 這題模擬題答錯了，正確答案為 (${L[st.answer]})，請再詳讀解析。</div>`;
+      exp.innerHTML = st.explanation ? `<div class="exp"><div class="exp-title">💡 模擬題解析</div>${rich(st.explanation)}</div>` : '';
+      renderAiBox(qid, true, st.choice, st.answer);
+    } else {
+      fb.innerHTML = ''; exp.innerHTML = '';
+      const ab = $(`rem-ai-${qid}`); if (ab) ab.innerHTML = '';
+    }
+  }
+
+  // ---------- AI 解題與追問 ----------
+  const aiStore = {};
+  const simStore = {};
+  let similarDoneSet = new Set();
+
+  function updateSimilarReqBanner() {
+    const el = $('similarReqBanner');
+    if (!el || !submitted || !finalResult || !A.requireSimilar) {
+      if (el) el.classList.add('hidden');
+      return;
+    }
+    const wrongQids = finalResult.results.filter(r => !r.correct).map(r => r.id);
+    if (!wrongQids.length) { el.classList.add('hidden'); return; }
+    const done = wrongQids.filter(id => similarDoneSet.has(id)).length;
+    el.classList.remove('hidden');
+    if (done >= wrongQids.length) {
+      el.classList.add('ok');
+      el.textContent = `🎉 錯題 AI 類似題已全部完成（${done} / ${wrongQids.length} 題）！`;
+    } else {
+      el.classList.remove('ok');
+      el.textContent = `📌 老師規定錯題需完成「AI 類似題型」練習：目前已完成 ${done} / ${wrongQids.length} 題，請點選下方標記（必做）的錯題完成練習。`;
+    }
+  }
+
+  function formatAiText(raw) {
+    const safe = esc(raw).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+    const lines = safe.split(/\n+/);
+    let out = '', inList = false;
+    for (const line of lines) {
+      const m = line.match(/^[-•*]\s+(.+)$/);
+      if (m) {
+        if (!inList) { out += '<ul>'; inList = true; }
+        out += `<li>${m[1]}</li>`;
+      } else {
+        if (inList) { out += '</ul>'; inList = false; }
+        if (line.trim()) out += `<p>${line}</p>`;
+      }
+    }
+    if (inList) out += '</ul>';
+    return out;
+  }
+
+  function renderAiBox(qid, isRemedial, choice, answer) {
+    const box = $(isRemedial ? `rem-ai-${qid}` : `ai-${qid}`);
+    if (!box || !A.aiEnabled) return;
+    const key = `${isRemedial ? 'r' : 'q'}-${qid}`;
+    const st = aiStore[key] || { open: false, loading: false, messages: [], error: '' };
+    aiStore[key] = st;
+
+    const btnLabel = st.open ? '🤖 收合 AI 解題' : '🤖 用 AI 看解題提示';
+    const isWrong = choice == null || choice !== answer;
+    const simSt = !isRemedial ? (simStore[qid] || { open: false, loading: false, variant: 1, data: null, checked: null, error: '' }) : null;
+    if (!isRemedial) simStore[qid] = simSt;
+    const simDone = !isRemedial && similarDoneSet.has(Number(qid));
+    const simMust = !isRemedial && A.requireSimilar && isWrong && !simDone;
+    const simBtnCls = `btn-sim${simDone ? ' done' : simMust ? ' must' : ''}`;
+    const simLabel = simSt?.open
+      ? '📝 收合類似題'
+      : simDone ? '✅ 已完成 AI 類似題' : simMust ? '📝 AI 類似題型（必做）' : '📝 AI 類似題型';
+
+    let html = `<div class="ai-actions">
+      <button type="button" class="btn-ai" data-ai-toggle="${key}">${btnLabel}</button>
+      ${!isRemedial ? `<button type="button" class="${simBtnCls}" data-sim-toggle="${qid}">${simLabel}</button>` : ''}
+    </div>`;
+    if (st.open) {
+      const chips = ['給一個全體解析'];
+      if (choice != null && choice !== answer) chips.push(`為什麼 (${L[choice]}) 不對？`);
+      chips.push('用更白話的例子再講一次', '這題的會考陷阱在哪？');
+
+      html += `<div class="ai-panel">
+        <div class="ai-head">
+          <div class="ai-head-title">🤖 用 AI 看解題提示</div>
+          <button type="button" class="ai-toggle" data-ai-close="${key}">收合 ▲</button>
+        </div>
+        ${(st.messages.length || st.loading) ? `<div class="ai-msgs">
+          ${st.messages.map(m => m.role === 'user'
+            ? `<div class="ai-msg user">${esc(m.text)}</div>`
+            : `<div class="ai-msg model">${formatAiText(m.text)}</div>`).join('')}
+          ${st.loading ? '<div class="ai-msg model">⏳ AI 老師正在思考中…</div>' : ''}
+        </div>` : ''}
+        ${st.error ? `<div class="ai-err">${esc(st.error)}</div>` : ''}
+        <div class="ai-chips">${chips.map(c => `<button type="button" class="ai-chip" data-ai-chip="${esc(c)}" ${st.loading ? 'disabled' : ''}>${esc(c)}</button>`).join('')}</div>
+        <form class="ai-ask" data-ai-form="${key}">
+          <input type="text" maxlength="200" placeholder="輸入與本題相關的問題，請勿填寫個人資料" ${st.loading ? 'disabled' : ''} />
+          <button type="submit" class="btn btn-primary" ${st.loading ? 'disabled' : ''}>送出</button>
+        </form>
+      </div>`;
+    }
+    if (!isRemedial && simSt.open) {
+      html += `<div class="sim-panel">
+        <div class="sim-head">
+          <div class="sim-title">📝 AI 類似題型練習${simSt.data ? `（第 ${simSt.variant} 題）` : ''}</div>
+          <button type="button" class="ai-toggle" data-sim-close="${qid}">收合 ▲</button>
+        </div>
+        ${simSt.loading ? '<div class="ai-msg model">⏳ AI 正在為你出類似題…</div>' : ''}
+        ${simSt.error ? `<div class="ai-err">${esc(simSt.error)}</div>` : ''}
+        ${simSt.data ? `
+          <div class="sim-q">${rich(simSt.data.title)}</div>
+          <div>${simSt.data.options.map((o, k) => {
+            const c = simSt.checked;
+            const cls = c ? (k === c.answer ? ' correct-answer' : k === c.choice ? ' wrong-selected' : '') : '';
+            return `<button type="button" class="opt${cls}" data-sim-opt="${k}" ${c || simSt.loading ? 'disabled' : ''}>
+              <span class="letter">${L[k]}</span><span>${rich(o)}</span>
+            </button>`;
+          }).join('')}</div>
+          ${simSt.checked ? `
+            <div class="feedback ${simSt.checked.correct ? 'pass' : 'fail'}">${simSt.checked.correct ? '🎉 答對了！觀念已掌握！' : `❌ 答錯了，正確答案為 (${L[simSt.checked.answer]})`}</div>
+            ${simSt.checked.explanation ? `<div class="exp"><div class="exp-title">💡 類似題解析</div>${rich(simSt.checked.explanation)}</div>` : ''}
+            <div class="sim-foot">
+              <span class="muted" style="font-size:.82rem">想再多練習嗎？</span>
+              ${simSt.data.hasNext ? `<button type="button" class="btn btn-sm btn-gold" data-sim-next="${qid}" ${simSt.loading ? 'disabled' : ''}>🔄 再出一題</button>` : '<span class="muted" style="font-size:.82rem">已達本題練習上限</span>'}
+            </div>` : ''}
+        ` : ''}
+      </div>`;
+    }
+    box.innerHTML = html;
+
+    const simToggleBtn = box.querySelector(`[data-sim-toggle="${qid}"]`);
+    if (simToggleBtn) simToggleBtn.onclick = () => {
+      simSt.open = !simSt.open;
+      if (simSt.open && !simSt.data && !simSt.loading) loadSimilar(qid, simSt.variant, choice, answer);
+      else renderAiBox(qid, isRemedial, choice, answer);
+    };
+    const simCloseBtn = box.querySelector(`[data-sim-close="${qid}"]`);
+    if (simCloseBtn) simCloseBtn.onclick = () => { simSt.open = false; renderAiBox(qid, isRemedial, choice, answer); };
+    box.querySelectorAll('[data-sim-opt]').forEach(optBtn => optBtn.onclick = () => {
+      answerSimilar(qid, Number(optBtn.dataset.simOpt), choice, answer);
+    });
+    const simNextBtn = box.querySelector(`[data-sim-next="${qid}"]`);
+    if (simNextBtn) simNextBtn.onclick = () => {
+      loadSimilar(qid, simSt.variant + 1, choice, answer);
+    };
+
+    const toggleBtn = box.querySelector(`[data-ai-toggle="${key}"]`);
+    if (toggleBtn) toggleBtn.onclick = () => {
+      st.open = !st.open;
+      renderAiBox(qid, isRemedial, choice, answer);
+    };
+    const closeBtn = box.querySelector(`[data-ai-close="${key}"]`);
+    if (closeBtn) closeBtn.onclick = () => {
+      st.open = false;
+      renderAiBox(qid, isRemedial, choice, answer);
+    };
+    box.querySelectorAll('[data-ai-chip]').forEach(ch => ch.onclick = () => {
+      requestAiExplain(qid, isRemedial, choice, answer, ch.dataset.aiChip);
+    });
+    const form = box.querySelector(`[data-ai-form="${key}"]`);
+    if (form) form.onsubmit = e => {
+      e.preventDefault();
+      const inp = form.querySelector('input');
+      const qText = inp.value.trim();
+      if (!qText || st.loading) return;
+      requestAiExplain(qid, isRemedial, choice, answer, qText);
+    };
+  }
+
+  async function requestAiExplain(qid, isRemedial, choice, answer, question) {
+    const key = `${isRemedial ? 'r' : 'q'}-${qid}`;
+    const st = aiStore[key];
+    if (!st || st.loading) return;
+    const history = st.messages.slice(-6);
+    if (question) st.messages.push({ role: 'user', text: question });
+    const apiQuestion = question === '給一個全體解析' ? '' : question;
+    st.loading = true;
+    st.error = '';
+    st.open = true;
+    renderAiBox(qid, isRemedial, choice, answer);
+    try {
+      const res = await api('/ai-explain', {
+        method: 'POST',
+        body: { token: S.token, qid, isRemedial, choice, question: apiQuestion, history }
+      });
+      st.messages.push({ role: 'model', text: res.answer });
+    } catch (e) {
+      st.error = e.message || 'AI 解題失敗，請稍後再試。';
+    } finally {
+      st.loading = false;
+      renderAiBox(qid, isRemedial, choice, answer);
+    }
+  }
+
+  async function loadSimilar(qid, variant, origChoice, origAnswer) {
+    const simSt = simStore[qid];
+    if (!simSt || simSt.loading) return;
+    simSt.loading = true;
+    simSt.error = '';
+    simSt.open = true;
+    renderAiBox(qid, false, origChoice, origAnswer);
+    try {
+      const res = await api('/ai-similar', { method: 'POST', body: { token: S.token, qid, variant } });
+      simSt.variant = res.variant;
+      simSt.data = res;
+      simSt.checked = res.checked || null;
+      if (simSt.checked) similarDoneSet.add(Number(qid));
+      updateSimilarReqBanner();
+    } catch (e) {
+      simSt.error = e.message || '載入類似題失敗，請稍後再試。';
+    } finally {
+      simSt.loading = false;
+      renderAiBox(qid, false, origChoice, origAnswer);
+    }
+  }
+
+  async function answerSimilar(qid, k, origChoice, origAnswer) {
+    const simSt = simStore[qid];
+    if (!simSt || simSt.loading || simSt.checked) return;
+    simSt.loading = true;
+    simSt.error = '';
+    renderAiBox(qid, false, origChoice, origAnswer);
+    try {
+      const res = await api('/ai-similar/check', { method: 'POST', body: { token: S.token, qid, variant: simSt.variant, choice: k } });
+      simSt.checked = res;
+      similarDoneSet.add(Number(qid));
+      updateSimilarReqBanner();
+    } catch (e) {
+      simSt.error = e.message || '送出作答失敗，請稍後再試。';
+    } finally {
+      simSt.loading = false;
+      renderAiBox(qid, false, origChoice, origAnswer);
+    }
+  }
+
+  const remPending = new Set();
+  async function chooseRemedial(qid, k) {
+    if (remedialState[qid] || remPending.has(qid)) return;
+    remPending.add(qid);
+    try {
+      const r = await api('/remedial/check', { method: 'POST', body: { token: S.token, qid, choice: k } });
+      remedialState[qid] = r;
+      paintRemedial(qid);
+      updateRemedialProgress();
+    } catch (e) {
+      toast(e.message);
+    } finally {
+      remPending.delete(qid);
+    }
+  }
+
+  function updateRemedialProgress() {
+    const total = remedialList.length;
+    const doneList = Object.values(remedialState);
+    const right = doneList.filter(x => x.correct).length;
+    $('remProgress').textContent = `${doneList.length} / ${total}`;
+    $('remCorrect').textContent = right;
+    if (total > 0 && doneList.length === total) {
+      $('remedialDone').textContent = `🌟 太棒了！你已完成所有 ${total} 題錯題模擬練習，本次模擬練習答對 ${right} / ${total} 題！`;
+      $('remedialDone').classList.remove('hidden');
+    } else {
+      $('remedialDone').classList.add('hidden');
+    }
   }
 
   document.querySelectorAll('.filters [data-filter]').forEach(btn => btn.onclick = () => {

@@ -133,15 +133,15 @@
   .kpi b { display: block; font-size: 1.9rem; font-weight: 900; line-height: 1.15; margin-top: 4px; font-variant-numeric: tabular-nums; }
   .kpi small { font-size: .78rem; color: var(--muted); }
 
-  .score-chart { margin-top: 16px; border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px 10px; }
-  .score-chart h3 { font-size: .95rem; margin-bottom: 10px; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-  .bars { display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; align-items: end; height: 120px; }
-  .bar-col { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; gap: 3px; }
-  .bar-col .n { font-size: .72rem; color: var(--muted); font-variant-numeric: tabular-nums; }
-  .bar-col .b { width: 100%; border-radius: 6px 6px 2px 2px; min-height: 2px; }
+  .score-chart { margin-top: 16px; border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px 14px; }
+  .score-chart h3 { font-size: 1.08rem; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .bars { display: grid; grid-template-columns: repeat(10, 1fr); gap: 8px; align-items: end; height: 150px; }
+  .bar-col { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; gap: 4px; }
+  .bar-col .n { font-size: clamp(.95rem, 2.2vw, 1.35rem); font-weight: 800; color: var(--text); line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .bar-col .b { width: 100%; border-radius: 6px 6px 2px 2px; min-height: 3px; }
   .bar-col.fail .b { background: #e3a49b; } .bar-col.pass .b { background: #d9b26b; } .bar-col.high .b { background: #1f7a5a; }
-  .bar-x { display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; margin-top: 4px; }
-  .bar-x span { font-size: .68rem; color: var(--muted); text-align: center; }
+  .bar-x { display: grid; grid-template-columns: repeat(10, 1fr); gap: 8px; margin-top: 6px; }
+  .bar-x span { font-size: clamp(.85rem, 1.8vw, 1.15rem); font-weight: 700; color: var(--text); text-align: center; font-variant-numeric: tabular-nums; }
 
   .table-wrap { overflow-x: auto; margin-top: 16px; border: 1px solid var(--line); border-radius: 14px; }
   table { width: 100%; border-collapse: collapse; font-size: .9rem; min-width: 700px; }
@@ -182,6 +182,11 @@
   .opt.wrong-selected .cnt { color: var(--wrong); }
   .opt .note { font-size: .78em; font-weight: 700; margin-left: 8px; white-space: nowrap; }
   .rate-badge { font-size: .85em; border-radius: 99px; padding: 3px 12px; font-weight: 800; border: 1px solid rgba(0,0,0,.1); white-space: nowrap; }
+  .ai-stat-badge { font-size: .82em; border-radius: 99px; padding: 3px 10px; font-weight: 700; background: color-mix(in srgb, var(--primary) 10%, var(--card)); color: var(--primary); border: 1px solid color-mix(in srgb, var(--primary) 28%, transparent); white-space: nowrap; }
+  .q-head-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .btn-bonus { border: 1.5px solid var(--gold); background: var(--gold-soft); color: var(--accent); font-weight: 700; }
+  .btn-bonus:hover { filter: brightness(.97); }
+  .btn-bonus.active { border-color: var(--correct); background: var(--correct); color: #fff; }
   .blank-row { margin-top: 8px; font-size: .9em; color: var(--muted); }
 
   /* ---------- 投影檢討模式 ---------- */
@@ -271,6 +276,9 @@
               <label class="mode-toggle"><input type="checkbox" id="mFull" value="full" checked><span><b>全部做完再核對</b><small>交卷後才公布成績，適合正式測驗</small></span></label>
             </div>
           </div>
+          <div class="field hidden" id="aiAssignField">
+            <label class="mode-toggle" style="margin-top:4px"><input type="checkbox" id="fRequireSimilar"><span><b>錯題的同學一定要再寫一次 AI 類似題</b><small>勾選後，學生錯題會標記（必做），後台可追蹤完成進度</small></span></label>
+          </div>
           <button class="btn btn-gold" id="btnCreate">📨 派出考卷</button>
           <div id="createMsg"></div>
         </div>
@@ -326,7 +334,7 @@
             <thead><tr>
               <th data-sort="className">班級</th><th data-sort="seat" class="num">座號</th><th data-sort="name">作答代號</th>
               <th data-sort="score" class="num">分數</th><th data-sort="correctCount" class="num">答對</th>
-              <th data-sort="mode">模式</th><th data-sort="submittedAt">交卷時間</th><th data-sort="duration" class="num">用時</th><th>備註</th>
+              <th data-sort="mode">模式</th><th data-sort="submittedAt">交卷時間</th><th data-sort="duration" class="num">用時</th><th id="simTableHead" class="hidden">錯題類似題</th><th>備註</th>
             </tr></thead>
             <tbody id="stuBody"></tbody>
           </table>
@@ -2710,6 +2718,7 @@ var qrcode = function() {
   const STATUS_NAME = { open: '作答中', closed: '已截止', not_started: '未開放' };
   const $ = id => document.getElementById(id);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const rich = s => String(s ?? '').replace(/\*\*([^*\n]+?)\*\*/g, '<strong>$1</strong>');
   const fmt = iso => iso ? new Date(iso).toLocaleString('zh-TW', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }) : '';
   const ss = {
     get(k) { try { return sessionStorage.getItem(k); } catch { return null; } },
@@ -2721,6 +2730,7 @@ var qrcode = function() {
   let openStudent = null;
   let allAssignments = [];
   let statusFilter = '';
+  let aiAvailable = false;
 
   async function api(path, opts = {}) {
     const res = await fetch(API + path, {
@@ -2779,6 +2789,9 @@ var qrcode = function() {
   }
 
   async function openList() {
+    aiAvailable = false;
+    try { aiAvailable = (await api('/config')).aiEnabled === true; } catch {}
+    $('aiAssignField').classList.toggle('hidden', !aiAvailable);
     show('listView', '<b>派卷與成績</b>');
     resetTimes();
     try {
@@ -2830,6 +2843,7 @@ var qrcode = function() {
               <span>🔑 <span class="code">${a.code}</span></span>
               <span>📘 ${esc(a.quizTitle)}</span>
               <span>🧭 ${a.modes.map(m => MODE_NAME[m]).join('・')}</span>
+              ${a.requireSimilar ? '<span>📝 錯題須寫 AI 類似題</span>' : ''}
               ${a.closesAt ? `<span>⏰ ${a.opensAt ? fmt(a.opensAt) + ' – ' : '截止 '}${fmt(a.closesAt)}</span>` : '<span>⏰ 不限時間</span>'}
             </div>
           </div>
@@ -2844,6 +2858,7 @@ var qrcode = function() {
           <button class="btn btn-sm btn-soft" data-act="copy" data-code="${a.code}">🔗 複製學生網址</button>
           <button class="btn btn-sm btn-soft" data-act="qr" data-code="${a.code}">QR Code</button>
           <button class="btn btn-sm btn-soft" data-act="toggle" data-code="${a.code}" data-open="${a.isOpen ? 1 : 0}">${a.isOpen ? '⏸ 關閉作答' : '▶ 重新開放'}</button>
+          <button class="btn btn-sm btn-soft${aiAvailable ? '' : ' hidden'}" data-act="toggleSim" data-code="${a.code}" data-sim="${a.requireSimilar ? 1 : 0}">${a.requireSimilar ? '📝 取消錯題必做' : '📝 設錯題必做'}</button>
           <button class="btn btn-sm btn-soft btn-danger" data-act="delete" data-code="${a.code}" data-title="${esc(a.title)}" data-n="${a.submitted + a.inProgress}">🗑 刪除</button>
         </div>
       </article>`).join('');
@@ -2877,6 +2892,11 @@ var qrcode = function() {
       catch (err) { toast(err.message); }
       return;
     }
+    if (b.dataset.act === 'toggleSim') {
+      try { await api(`/assignments/${code}`, { method: 'PATCH', body: { requireSimilar: b.dataset.sim !== '1' } }); toast('已更新錯題類似題設定。'); loadAssignments(); }
+      catch (err) { toast(err.message); }
+      return;
+    }
     if (b.dataset.act === 'delete') {
       const n = Number(b.dataset.n);
       const ans = prompt(`確定要刪除「${b.dataset.title}」嗎？\n這會一併刪除 ${n} 位學生的作答紀錄，無法復原。\n\n請輸入代碼 ${code} 確認：`);
@@ -2894,7 +2914,8 @@ var qrcode = function() {
     const opt = $('fQuiz').selectedOptions[0];
     const body = {
       quizId: $('fQuiz').value, title: $('fTitle').value.trim() || opt?.dataset.title || '',
-      modes, opensAt: toIso($('fOpen').value), closesAt: toIso($('fClose').value)
+      modes, opensAt: toIso($('fOpen').value), closesAt: toIso($('fClose').value),
+      requireSimilar: $('fRequireSimilar').checked
     };
     if (!body.quizId) { $('createMsg').innerHTML = '<div class="msg msg-err">請選擇試卷。</div>'; return; }
     if (!modes.length) { $('createMsg').innerHTML = '<div class="msg msg-err">至少勾選一種作答模式。</div>'; return; }
@@ -2905,7 +2926,7 @@ var qrcode = function() {
         <div class="url"><input readonly aria-label="學生網址" value="${studentUrl(code)}"><button class="btn btn-sm btn-primary" id="btnCopyNew">複製</button></div>
         ${assignmentQr(code)}</div>`;
       $('btnCopyNew').onclick = () => copyUrl(code);
-      $('fTitle').value = ''; resetTimes();
+      $('fTitle').value = ''; $('fRequireSimilar').checked = false; resetTimes();
       loadAssignments();
     } catch (e) { $('createMsg').innerHTML = `<div class="msg msg-err">${esc(e.message)}</div>`; }
     finally { $('btnCreate').disabled = false; }
@@ -2932,6 +2953,7 @@ var qrcode = function() {
       <span class="pill ${a.status}">${STATUS_NAME[a.status]}</span>
       <span>🔑 <span class="code">${a.code}</span></span><span>📘 ${esc(a.quizTitle)}</span>
       <span>🧭 ${a.modes.map(m => MODE_NAME[m]).join('・')}</span>
+      ${a.requireSimilar ? '<span>📝 錯題須寫 AI 類似題</span>' : ''}
       ${a.closesAt ? `<span>⏰ 截止 ${fmt(a.closesAt)}</span>` : ''}`;
 
     const groups = new Map();
@@ -2978,6 +3000,7 @@ var qrcode = function() {
   const scoreCls = s => s >= 80 ? 's-high' : s >= 60 ? 's-mid' : 's-low';
 
   function renderScores() {
+    $('simTableHead').classList.toggle('hidden', !aiAvailable);
     const all = selectedStudents();
     const done = all.filter(s => !s.inProgress);
     const scores = done.map(s => s.score);
@@ -3013,10 +3036,28 @@ var qrcode = function() {
     document.querySelectorAll('th[data-sort]').forEach(th => {
       th.textContent = th.textContent.replace(/ [▲▼]$/, '') + (th.dataset.sort === sortKey ? (sortDir > 0 ? ' ▲' : ' ▼') : '');
     });
-    if (!rows.length) { $('stuBody').innerHTML = '<tr class="detail-row"><td colspan="9"><div class="empty"><div class="big">📭</div>尚無學生作答。</div></td></tr>'; return; }
+  function similarSummary(s) {
+    if (s.inProgress) return { text: '—', html: '<span class="muted">—</span>' };
+    const bonusSet = new Set(R.assignment.bonusQids || []);
+    const wrongQids = R.questions.filter(q => !bonusSet.has(q.id) && s.answers[q.id] !== q.answer).map(q => q.id);
+    if (!wrongQids.length) return { text: '全對', html: '<span class="muted">🎉 全對</span>' };
+    const done = wrongQids.filter(id => s.similarDone?.[id]?.done).length;
+    if (R.assignment.requireSimilar) {
+      if (done >= wrongQids.length) {
+        return { text: `已完成 (${done}/${wrongQids.length})`, html: `<span style="color:var(--correct);font-weight:700">✅ 已完成 (${done}/${wrongQids.length})</span>` };
+      }
+      return { text: `未完成 (${done}/${wrongQids.length})`, html: `<span style="color:var(--wrong);font-weight:700">⏳ 未完成 (${done}/${wrongQids.length})</span>` };
+    }
+    return done
+      ? { text: `已練 ${done}/${wrongQids.length} 題`, html: `<span>已練 ${done}/${wrongQids.length} 題</span>` }
+      : { text: '—', html: '<span class="muted">—</span>' };
+  }
+
+    if (!rows.length) { $('stuBody').innerHTML = `<tr class="detail-row"><td colspan="${aiAvailable ? 10 : 9}"><div class="empty"><div class="big">📭</div>尚無學生作答。</div></td></tr>`; return; }
     const total = R.questions.length;
     $('stuBody').innerHTML = rows.map(s => {
       const key = `${s.className}#${s.seat}`;
+      const sim = similarSummary(s);
       const notes = [];
       if (s.inProgress) notes.push('<span class="flagnote prog">作答中</span>');
       if (s.otherNames.length) notes.push(`<span class="flagnote" title="其他次作答填的作答代號">⚠ 作答代號不一致：${esc(s.otherNames.join('、'))}</span>`);
@@ -3026,14 +3067,14 @@ var qrcode = function() {
         <td>${esc(s.className)}</td><td class="num">${s.seat}</td><td><b>${esc(s.name)}</b></td>
         <td class="num">${s.score != null ? `<span class="score-badge ${scoreCls(s.score)}">${s.score}</span>` : '—'}</td>
         <td class="num">${s.correctCount != null ? `${s.correctCount} / ${total}` : '—'}</td>
-        <td>${MODE_NAME[s.mode]}</td><td>${fmt(s.submittedAt)}</td><td class="num">${fmtDur(s.duration)}</td><td>${notes.join(' ')}</td></tr>`;
+        <td>${MODE_NAME[s.mode]}</td><td>${fmt(s.submittedAt)}</td><td class="num">${fmtDur(s.duration)}</td>${aiAvailable ? `<td>${sim.html}</td>` : ''}<td>${notes.join(' ')}</td></tr>`;
       if (openStudent !== key) return row;
       const cells = R.questions.map((q, i) => {
         const c = s.answers[q.id];
         const ok = c === q.answer;
         return `<span class="mini ${c == null ? '' : ok ? 'ok' : 'no'}" title="第 ${i + 1} 題｜作答 ${c == null ? '未答' : L[c]}｜正解 ${L[q.answer]}">${i + 1}．${c == null ? '—' : L[c]}</span>`;
       }).join('');
-      return row + `<tr class="detail-row"><td colspan="9"><div class="mini-grid">${cells}</div></td></tr>`;
+      return row + `<tr class="detail-row"><td colspan="${aiAvailable ? 10 : 9}"><div class="mini-grid">${cells}</div></td></tr>`;
     }).join('');
   }
 
@@ -3060,12 +3101,14 @@ var qrcode = function() {
 
   function itemStats() {
     const done = selectedStudents().filter(s => !s.inProgress);
+    const bonusSet = new Set(R.assignment.bonusQids || []);
     return R.questions.map((q, i) => {
       const counts = [0, 0, 0, 0]; let blank = 0;
       done.forEach(s => { const c = s.answers[q.id]; c == null ? blank++ : counts[c]++; });
       const n = done.length;
-      const wrong = n - counts[q.answer];
-      return { q, i, n, counts, blank, wrong, rate: n ? wrong / n : 0 };
+      const isBonus = bonusSet.has(q.id);
+      const wrong = isBonus ? 0 : (n - counts[q.answer]);
+      return { q, i, n, counts, blank, wrong, rate: n ? wrong / n : 0, isBonus };
     });
   }
 
@@ -3082,7 +3125,7 @@ var qrcode = function() {
       const note = reveal ? (isAns ? '<span class="note" style="color:var(--correct)">✔ 正解</span>' : trap ? '<span class="note" style="color:var(--wrong)">⚠ 最多人誤選</span>' : '') : '';
       return `<div class="opt static${cls}">
         ${reveal ? `<div class="bar" style="--w:${pct(counts[k])}%"></div>` : ''}
-        <span class="letter">${L[k]}</span><span>${o}${note}</span>
+        <span class="letter">${L[k]}</span><span>${rich(o)}${note}</span>
         ${reveal ? `<span class="cnt">${counts[k]} 人・${pct(counts[k])}%</span>` : ''}
       </div>`;
     }).join('');
@@ -3090,12 +3133,16 @@ var qrcode = function() {
     return `
       <div class="q-head">
         <div><span class="q-num">第 ${i + 1} 題</span><span class="q-tag">${esc(q.tag || '單選題')}</span></div>
-        ${n ? `<span class="rate-badge" style="background:${heatColor(s.rate)};color:${heatFg(s.rate)}">答錯率 ${rate}%（${s.wrong}/${n} 人）</span>` : ''}
+        <div class="q-head-right">
+          ${q.aiUsers ? `<span class="ai-stat-badge" title="共 ${q.aiUsers} 位學生點擊，互動 ${q.aiClicks} 次">🤖 AI 解題 ${q.aiUsers} 人（${q.aiClicks} 次）</span>` : ''}
+          ${n ? `<span class="rate-badge" style="background:${heatColor(s.rate)};color:${heatFg(s.rate)}">${s.isBonus ? '已送分（全員給分）' : `答錯率 ${rate}%（${s.wrong}/${n} 人）`}</span>` : ''}
+          <button type="button" class="btn btn-sm btn-bonus${s.isBonus ? ' active' : ''}" data-bonus="${q.id}" data-num="${i + 1}">${s.isBonus ? '🎁 已送分（點擊取消）' : '🎁 這題送分'}</button>
+        </div>
       </div>
-      <div class="q-title">${q.title}</div>
+      <div class="q-title">${rich(q.title)}</div>
       <div>${opts}</div>
       ${reveal && blank ? `<div class="blank-row">未作答：${blank} 人・${pct(blank)}%</div>` : ''}
-      ${showExp && q.explanation ? `<div class="exp"><div class="exp-title">💡 解析</div>${q.explanation}</div>` : ''}`;
+      ${showExp && q.explanation ? `<div class="exp"><div class="exp-title">💡 解析</div>${rich(q.explanation)}</div>` : ''}`;
   }
 
   function orderedStats() {
@@ -3118,6 +3165,33 @@ var qrcode = function() {
     const b = e.target.closest('.heat-btn');
     if (b) openStage(Number(b.dataset.q));
   };
+
+  async function handleBonusClick(e) {
+    const btn = e.target.closest('button[data-bonus]');
+    if (!btn || !R) return;
+    const qid = Number(btn.dataset.bonus);
+    const num = btn.dataset.num;
+    const isBonus = btn.classList.contains('active');
+    const msg = isBonus
+      ? `確定要取消「第 ${num} 題」的送分嗎？\n取消後將依學生原答案重新計分。`
+      : `確定要將「第 ${num} 題」設為送分題嗎？\n所有已交卷學生此題皆算對並立即重算總分。`;
+    if (!confirm(msg)) return;
+    btn.disabled = true;
+    try {
+      const res = await api(`/assignments/${R.assignment.code}/bonus`, {
+        method: 'POST',
+        body: { qid, bonus: !isBonus }
+      });
+      await openReport(R.assignment.code);
+      if (!$('stage').classList.contains('hidden')) renderStage();
+      toast(`${isBonus ? '已取消第 ' + num + ' 題送分' : '第 ' + num + ' 題已送分'}（已重算 ${res.updatedAttempts} 份作答）`);
+    } catch (err) {
+      toast(err.message);
+      btn.disabled = false;
+    }
+  }
+  $('reviewList').addEventListener('click', handleBonusClick);
+  $('stageCard').addEventListener('click', handleBonusClick);
 
   document.querySelectorAll('.tab').forEach(t => t.onclick = () => {
     document.querySelectorAll('.tab').forEach(x => x.classList.toggle('active', x === t));
@@ -3202,11 +3276,11 @@ var qrcode = function() {
   $('btnCsv').onclick = () => {
     if (!R) return;
     const qs = R.questions;
-    const head = ['班級', '座號', '作答代號', '分數', '答對題數', '模式', '交卷時間', '用時(秒)', '狀態', ...qs.map((_, i) => `第${i + 1}題`)];
-    const lines = [head, ['', '', '', '', '', '', '', '', '正確答案', ...qs.map(q => L[q.answer])]];
+    const head = ['班級', '座號', '作答代號', '分數', '答對題數', '模式', '交卷時間', '用時(秒)', ...(aiAvailable ? ['錯題類似題'] : []), '狀態', ...qs.map((_, i) => `第${i + 1}題`)];
+    const lines = [head, ['', '', '', '', '', '', '', '', ...(aiAvailable ? [''] : []), '正確答案', ...qs.map(q => L[q.answer])]];
     [...selectedStudents()].sort((x, y) => String(x.className).localeCompare(String(y.className), 'zh-Hant', { numeric: true }) || x.seat - y.seat)
       .forEach(s => lines.push([s.className, s.seat, s.name, s.score ?? '', s.correctCount ?? '', MODE_NAME[s.mode], fmt(s.submittedAt),
-        s.duration == null ? '' : Math.round(s.duration), s.inProgress ? '作答中' : '已交卷',
+        s.duration == null ? '' : Math.round(s.duration), ...(aiAvailable ? [similarSummary(s).text] : []), s.inProgress ? '作答中' : '已交卷',
         ...qs.map(q => s.answers[q.id] == null ? '' : L[s.answers[q.id]])]));
     const csv = '﻿' + lines.map(r => r.map(v => {
       let x = String(v ?? '');

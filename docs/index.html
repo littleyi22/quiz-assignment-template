@@ -30,12 +30,32 @@
         <div class="actions"><a class="button primary" href="https://github.com/littleyi22/quiz-assignment-template">查看 GitHub Repo ↗</a><a class="button secondary" href="#local">開始試跑 ↓</a></div>
       </div>
       <figure>
-        <img src="teacher-form.webp" alt="教師後台的派卷表單，包含試卷、開放與截止時間，以及兩種作答模式" width="370" height="590">
-        <figcaption>教師後台實際畫面 · 使用範例題庫</figcaption>
+        <img src="teacher-form.webp" alt="教師派卷表單與派卷結果，包含可下載的學生 QR Code" width="1200" height="1050">
+        <figcaption>教師派卷與 QR Code · 使用通用範例題庫</figcaption>
       </figure>
     </div>
   </section>
   <div class="wrap content">
+    <section aria-labelledby="ai-features-title" id="ai-features">
+    <h2 id="ai-features-title">AI 輔助功能</h2>
+    <p>自架的派卷系統可選擇啟用以下功能。預設關閉，需設定自己的 Gemini API 金鑰。</p>
+    <div class="flow">
+      <article class="ai-card--explanation">
+        <h3>Gemini 解題</h3>
+        <p>學生核對答案後，可查看解題提示，並針對本題追問。</p>
+      </article>
+      <article class="ai-card--practice">
+        <h3>AI 類似題</h3>
+        <p>針對答錯的題目，生成考同一個觀念的新題目，讓學生再練一次。</p>
+      </article>
+      <article class="ai-card--progress">
+        <h3>完成進度</h3>
+        <p>教師可將錯題的 AI 類似題設為必做，並在「成績與檢討」查看每位學生已完成幾題。</p>
+      </article>
+    </div>
+    <p>啟用方式與傳送的資料範圍，請見 <a href="https://github.com/littleyi22/quiz-assignment-template#選配-gemini">README 的 Gemini 設定</a>。</p>
+    </section>
+
     <section id="local" aria-labelledby="local-title">
       <p class="eyebrow">本機試跑</p>
       <h2 id="local-title">先用範例題庫跑完一份考卷</h2>
@@ -47,12 +67,13 @@ npm run db:init</code></pre></div>
         <li><h3>設定本機密碼與匯入金鑰</h3><p>把 <code>.dev.vars.example</code> 複製為 <code>.dev.vars</code>。將 <code>TEACHER_PASSWORD</code> 與 <code>AGENT_API_KEY</code> 換成各自的值，然後啟動本機服務。</p>
           <div class="command"><button type="button">複製指令</button><pre><code>npm run dev</code></pre></div>
         </li>
-        <li><h3>檢查並匯入題庫 JSON</h3><p>另開終端機，設定 <code>QUIZ_AGENT_KEY</code>，值與剛才的 <code>AGENT_API_KEY</code> 相同。第一行只驗證格式，第二行只建試卷。要換題目，可從 <a href="https://github.com/littleyi22/quiz-assignment-template/blob/main/examples/quiz.json">範例 JSON</a> 開始，每題填題幹、四個選項、正確答案與解析。</p>
+        <li><h3>檢查並匯入題庫 JSON</h3><p>另開終端機，設定 <code>QUIZ_AGENT_KEY</code>，值與剛才的 <code>AGENT_API_KEY</code> 相同。第一行只驗證格式，第二行只建試卷。要換題目，可從 <a href="https://github.com/littleyi22/quiz-assignment-template/blob/main/examples/quiz.json">範例 JSON</a> 開始，每題填題幹、四個選項、正確答案與解析。在題幹或解析寫 <code>**變成水**</code>，畫面會顯示成 <strong>變成水</strong>。需要錯題練習時，參考範例第 1 題的 <code>remedial</code> 欄位。</p>
           <div class="command"><button type="button">複製指令</button><pre><code>npm run quiz:import -- examples/quiz.json --check
 npm run quiz:import -- examples/quiz.json --no-assign</code></pre></div>
         </li>
-        <li><h3>派卷、作答、回後台看成績</h3><p>開啟本機教師頁 <code>http://127.0.0.1:8787/quiz/teacher/</code>，用教師密碼登入。選卷、確認時間及作答模式後，按「派出考卷」。用同一台電腦開啟學生網址，填虛構代碼測試。交卷後，從清單進入「成績與檢討」。</p></li>
+        <li><h3>派卷、作答、回後台看成績</h3><p>開啟本機教師頁 <code>http://127.0.0.1:8787/quiz/teacher/</code>，用教師密碼登入。選卷、確認時間及作答模式後，按「派出考卷」。用同一台電腦開啟學生網址，填虛構班級、座號與作答代號。第 1 題選錯並交卷，即可試做教師自備的練習題。回教師後台進入「成績與檢討」，看分數分布；切換「試卷檢討」並點「這題送分」，再點「已送分」即可取消。</p></li>
       </ol>
+      <figure class="review-figure"><img src="teacher-report.webp" alt="教師後台分數分布圖，顯示虛構測試成績" width="1154" height="258" loading="lazy"><figcaption>成績頁的分數分布，使用四筆虛構作答示範。</figcaption></figure>
     </section>
     <section id="publish" aria-labelledby="publish-title">
       <p class="eyebrow">上線部署</p>
@@ -60,12 +81,13 @@ npm run quiz:import -- examples/quiz.json --no-assign</code></pre></div>
       <p>先登入並建立一個新的 D1 資料庫，把回傳的資料庫 ID 填到 <code>wrangler.toml</code>。你也可以更改 Worker 的 <code>name</code>，決定自己的站點名稱。</p>
       <div class="command"><button type="button">複製指令</button><pre><code>npx wrangler login
 npx wrangler d1 create quiz-assignment</code></pre></div>
-      <p>初始化正式資料表後部署 Worker，再設定站點的兩個 Secret。測試用與正式用的值請分開管理。</p>
-      <div class="command"><button type="button">複製指令</button><pre><code>npx wrangler d1 execute quiz-assignment --remote --file schema.sql
+      <p>先套用 D1 遷移再部署 Worker，接著設定站點的兩個 Secret。升級原有站點時，沿用原本的 D1 並先備份資料，再執行同一條遷移指令。</p>
+      <div class="command"><button type="button">複製指令</button><pre><code>npx wrangler d1 migrations apply quiz-assignment --remote
 npm run deploy
 npx wrangler secret put TEACHER_PASSWORD
 npx wrangler secret put AGENT_API_KEY</code></pre></div>
       <p>把 <code>QUIZ_BASE_URL</code> 設為 Wrangler 回傳的 HTTPS 根網址，將 <code>QUIZ_AGENT_KEY</code> 設為正式匯入金鑰，再用上面的匯入命令建卷。開啟自己站點的 <code>/quiz/teacher/</code> 派卷，用手機掃 QR Code，確認能開卷、交卷並回傳成績。</p>
+      <p>需要啟用 Gemini 時，請參考上方的 <a href="#ai-features">AI 輔助功能</a>。</p>
       <p class="tip"><strong>手機掃碼前</strong>　本機的 <code>127.0.0.1</code> 只指向開啟網址的那台裝置。要從手機試掃，請使用手機可連線的正式 HTTPS 網址。</p>
       <p><a href="https://developers.cloudflare.com/workers/wrangler/commands/d1/">查閱 Cloudflare D1 指令 ↗</a></p>
     </section>
@@ -75,7 +97,7 @@ npx wrangler secret put AGENT_API_KEY</code></pre></div>
       <div class="flow">
         <article><h3>瀏覽器畫面</h3><p>HTML、CSS、JavaScript 提供學生作答與教師派卷兩個入口。教師端用本站根網址及六碼派卷代碼組出學生網址，當場編碼成 QR Code，可直接下載 SVG。</p><a href="https://github.com/littleyi22/quiz-assignment-template/tree/main/public/quiz">查看前端來源 ↗</a></article>
         <article><h3>Cloudflare Worker</h3><p>處理教師登入、題庫匯入、派卷時間、學生作答憑證與伺服器計分。全卷核對模式會等學生交卷才提供結果。</p><a href="https://github.com/littleyi22/quiz-assignment-template/blob/main/src/index.js">查看 API 實作 ↗</a></article>
-        <article><h3>D1 資料庫</h3><p>將試卷、題目、派卷、作答及答案存為五張資料表。每一份派卷按班級代碼和座號區分作答，第一份交卷是正式成績。</p><a href="https://github.com/littleyi22/quiz-assignment-template/blob/main/schema.sql">查看資料表 ↗</a></article>
+        <article><h3>D1 資料庫</h3><p>保存試卷、題目、派卷、作答、答案與練習資料。每一份派卷按班級代碼和座號區分作答，第一份交卷是正式成績。</p><a href="https://github.com/littleyi22/quiz-assignment-template/tree/main/migrations">查看資料表 ↗</a></article>
       </div>
       <details><summary>作答資料會存在哪裡？</summary><p>作答代號與成績儲存在部署者的 D1。續答使用同一瀏覽器保存的憑證。公開範例採虛構題庫，使用時請發指定代碼，避免要求學生輸入真實姓名。學生端沒有帳號驗身，適合課堂練習及低風險評量。</p></details>
     </section>
